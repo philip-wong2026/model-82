@@ -93,6 +93,16 @@ python3 houserules/setup.py --check --target ~/orangehouse-demo
 
 这些命令在苹果电脑上用 Python 3.9 和 3.14 跑过（2026-12-01）。Windows、macOS、Linux 上的自带测试由 GitHub 的机器自动跑；还没有人在自己的 Windows 电脑上手工试过。在 Windows 上，把 `python3` 换成 `py -3`。
 
+### 测过什么，没测过什么
+
+这里只把有运行记录的写成「测过」，其余一律写成「没测过」。核对日期：2026-12-14。
+
+| 常见问题 | 测过（附记录） | 没测过 |
+|---|---|---|
+| 其他 AI 工具（ChatGPT、豆包、Codex、CodeBuddy） | 写入前检查靠的是 Claude Code 的钩子功能，文档里写明只在 Claude Code 里生效。 | ChatGPT、豆包、Codex、CodeBuddy 的钩子没接、没试过。 |
+| Windows | GitHub Actions 运行 46809111275（2026-12-02）：六个组合全部通过，含 `windows-latest` 的 Python 3.9 和 3.12。 | 没有人在自己的 Windows 电脑上手工试过，Windows 上的 Claude Code 钩子也没试过。**2026-12-05 起，自动检查在 Windows 和 macOS 上是红的**（最近一次是 2026-12-12 的运行 48907501853；`dispatch-lite` 测试报错「Delivery rejected: artifact ... is outside sandbox allowed write roots」，Ubuntu 是通过的），写这段时还没修。 |
+| 会不会拖慢、占额度 | 写入前检查脚本在 Mac 上（Python 3.14.7，各 30 次，当前版本，2026-12-14）：放行一次写入中位 33 毫秒，拦下一次中位 33 毫秒，空启动 Python 15 毫秒。对 `houserules/tools` 做关键词搜索，没找到联网或调用 AI 的代码（关键词搜索，不是运行时验证）。 | Claude Code 调用钩子多花的时间、整段对话变慢多少、占多少额度，都没测过。 |
+
 ### 再试四批：第 3、4、5、10 批
 
 `今天能跑` · 每一批都有自己的说明。下面每组命令都从仓库根目录开始。

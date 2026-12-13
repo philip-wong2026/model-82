@@ -93,6 +93,16 @@ To undo it, delete the `orangehouse-demo` folder. What the installer put in the 
 
 These commands were run on a Mac with Python 3.9 and 3.14 on 2026-12-01. Tests for Windows, macOS and Linux run automatically on GitHub machines; nobody has yet tried it by hand on a personal Windows PC. On Windows, use `py -3` instead of `python3`.
 
+### What is tested, and what is not
+
+Only items with a recorded run are listed as tested. Everything else is listed as not tested. Checked on 2026-12-14.
+
+| Question | Tested (with the record) | Not tested |
+|---|---|---|
+| Other AI tools (ChatGPT, Doubao, Codex, CodeBuddy) | The write guard relies on Claude Code's hook feature and is documented as working in Claude Code only. | Hooks in ChatGPT, Doubao, Codex and CodeBuddy are not wired and not tried. |
+| Windows | GitHub Actions run 46809111275 (2026-12-02): all six jobs passed, including `windows-latest` with Python 3.9 and 3.12. | Nobody has tried it by hand on a personal Windows PC, and Claude Code hooks on Windows are untried. **Since 2026-12-05 the automatic check is red on Windows and macOS** (latest run 48907501853, 2026-12-12; the `dispatch-lite` tests fail with "Delivery rejected: artifact ... is outside sandbox allowed write roots"; Ubuntu passes). It is not fixed at the time of writing. |
+| Speed and quota | Write guard script on a Mac (Python 3.14.7, 30 runs each, this version, 2026-12-14): allowing a write took a median 33 ms, blocking one took 33 ms, bare Python start-up 15 ms. A keyword search of `houserules/tools` found no network or AI calls (a keyword search, not a runtime check). | Time added by Claude Code calling the hook, slowdown of a whole conversation, and quota use. |
+
 ### Four more to try: batches 3, 4, 5 and 10
 
 `Runs today` · Each batch has its own README. Start every command below from the repository root.
