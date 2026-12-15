@@ -1,4 +1,4 @@
-"""Standard-library CLI. Run from tools/local-core/: python3 -B -m orangehouse --help."""
+"""Standard-library CLI. Run from tools/local-core/: python3 -B -m model-82 --help."""
 import argparse
 import datetime as dt
 import json

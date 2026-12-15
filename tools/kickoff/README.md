@@ -20,12 +20,12 @@ Expected output:
 Prompt Version: 3 (matches --prompt-version 3)
 
 [1/7] Verification Code
-  ORANGE-LANTERN-42
+  MODEL82-CHECK-42
 
 [2/7] Iron Rules
 # Iron Rules
 
-Check-Code: ORANGE-LANTERN-42
+Check-Code: MODEL82-CHECK-42
 Prompt-Version: 3
 
 1. Read the live workspace files before starting work; never rely on memory from an earlier chat.
@@ -76,7 +76,7 @@ python3 -B -m unittest discover -s tests -v
 
 ## One-Liner for AI Project Instructions
 
-First create `rules/`, `projects/` and `tasks.json` in your space, following `examples/`; neither the house rules setup nor the installer generates them. `<path to kickoff.py>` is `tools/kickoff/kickoff.py` in the repository, or `<your folder>/orangehouse/kickoff/kickoff.py` after the installer. Then paste this line into your AI project instructions (such as system prompts, custom instructions, or `CLAUDE.md`):
+First create `rules/`, `projects/` and `tasks.json` in your space, following `examples/`; neither the house rules setup nor the installer generates them. `<path to kickoff.py>` is `tools/kickoff/kickoff.py` in the repository, or `<your folder>/model-82/kickoff/kickoff.py` after the installer. Then paste this line into your AI project instructions (such as system prompts, custom instructions, or `CLAUDE.md`):
 
 ```text
 Before doing any work in a new session, run `python3 <path to kickoff.py> <project> --space ~/your-space --prompt-version 3`, reply with the Verification Code, and stop if the command exits non-zero.

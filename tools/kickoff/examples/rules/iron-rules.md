@@ -1,6 +1,6 @@
 # Iron Rules
 
-Check-Code: ORANGE-LANTERN-42
+Check-Code: MODEL82-CHECK-42
 Prompt-Version: 3
 
 1. Read the live workspace files before starting work; never rely on memory from an earlier chat.

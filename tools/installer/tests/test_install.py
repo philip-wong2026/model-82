@@ -49,18 +49,18 @@ class InstallerTests(unittest.TestCase):
 
     def test_install_copies_tests_and_reports(self):
         self.assertEqual(self.run_main("--answers", self.answers_file(), "--yes"), 0)
-        base = self.target / "orangehouse"
+        base = self.target / "model-82"
         self.assertTrue((base / "kickoff" / "tests" / "test_ok.py").exists())
         self.assertIn("| kickoff | installed | ok |", (base / "INSTALL-REPORT.md").read_text())
 
     def test_second_run_never_overwrites(self):
         answers = self.answers_file()
         self.run_main("--answers", answers, "--yes")
-        mine = self.target / "orangehouse" / "kickoff" / "mine.txt"
+        mine = self.target / "model-82" / "kickoff" / "mine.txt"
         mine.write_text("keep")
         self.assertEqual(self.run_main("--answers", answers, "--yes"), 0)
         self.assertEqual(mine.read_text(), "keep")
-        second = self.target / "orangehouse" / "INSTALL-REPORT-2.md"
+        second = self.target / "model-82" / "INSTALL-REPORT-2.md"
         self.assertIn("| kickoff | skipped |", second.read_text())
 
     def test_dry_run_writes_nothing(self):
@@ -75,7 +75,7 @@ class InstallerTests(unittest.TestCase):
     def test_conversation_installs_after_yes(self):
         replies = [str(self.target), "", "A, B", "", "", "", "", "", "1", "y"]
         self.assertEqual(self.run_main(replies=replies), 0)
-        base = self.target / "orangehouse"
+        base = self.target / "model-82"
         self.assertFalse((base / "kickoff").exists())
         self.assertTrue((base / "dispatch-lite").exists())
 

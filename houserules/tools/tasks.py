@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Task tickets for an AI crew: short IDs, statuses, history, and triage (HouseRules / OrangeHouse v2-A).
+"""Task tickets for an AI crew: short IDs, statuses, history, and triage (HouseRules / Model 82 v2-A).
 
   python3 .space/tasks.py triage --title "..." [--note "..."] [--urgent]
   python3 .space/tasks.py new    --title "..." [--note "..."] [--project work] [--executor codex]

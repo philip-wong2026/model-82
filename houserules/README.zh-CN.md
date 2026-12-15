@@ -1,6 +1,6 @@
 # HouseRules｜家规
 
-> 家规 HouseRules 是 [橙子之家 OrangeHouse](../README.zh-CN.md) 里管规矩的那一块，放在仓库的 `houserules/` 目录下，也可以单独使用。
+> 家规 HouseRules 是 [Model 82](../README.zh-CN.md) 里管规矩的那一块，放在仓库的 `houserules/` 目录下，也可以单独使用。
 
 **AI 总说「做完了」，其实没做。家规给你的 AI 团队立规矩，再配几个小机器，保证规矩真被执行。**
 
@@ -30,7 +30,7 @@ AI 助手记不住上一个会话干了什么，写好的规矩它跳过，没�
 ## 安装（和你的 AI 聊几句）
 打开你的 AI 客户端，说：
 
-> 读橙子之家仓库里的 `houserules/` 目录（链接在这：<贴上链接>），照里面的 INSTALL.zh-CN.md 帮我装上。
+> 读Model 82仓库里的 `houserules/` 目录（链接在这：<贴上链接>），照里面的 INSTALL.zh-CN.md 帮我装上。
 
 AI 会先说明安全声明并征得你的同意，再问几个问题（怎么称呼你、Mac 还是 Windows、有没有常开电脑、用哪个 AI、在哪里和它说话、要管哪几块事），然后调用 `setup.py`，带你设置异地备份，最后请你开一个新会话，核对暗号。详见 [INSTALL.zh-CN.md](INSTALL.zh-CN.md)。
 

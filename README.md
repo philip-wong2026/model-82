@@ -1,6 +1,6 @@
 <p align="right"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
 
-# OrangeHouse
+# Model 82
 
 **A private AI system for your home. AI forgets. Programs don't.**
 
@@ -17,7 +17,7 @@ She is one folder of your records on your own computer, plus small programs that
 Use an assistant that can run commands on your computer, such as Claude Code or Codex, on a Mac or a Windows PC. Send it the address of this repository together with this message:
 
 ```
-Install the OrangeHouse from this repository on this computer. Read docs/AGENT-INSTALL.md in full first, then follow it. Ask me the questions and show me the plan before writing anything. Do not overwrite or delete my files.
+Install the Model 82 from this repository on this computer. Read docs/AGENT-INSTALL.md in full first, then follow it. Ask me the questions and show me the plan before writing anything. Do not overwrite or delete my files.
 ```
 
 The project website has a ready-to-copy version; the link is in the description at the top of this repository.
@@ -76,7 +76,7 @@ result: pass
 **2. Install the house rules into a new demo folder.** Nothing outside that folder is touched, and nothing is sent anywhere.
 
 ```bash
-python3 houserules/setup.py --target ~/orangehouse-demo --name Alex --os mac --language en --always-on no --ai Claude --chat-channel none --modules work,personal --yes
+python3 houserules/setup.py --target ~/model82-demo --name Alex --os mac --language en --always-on no --ai Claude --chat-channel none --modules work,personal --yes
 ```
 
 Good looks like `"ok": true` near the top, a random check phrase under `passphrase`, and a list of the 30 files it created.
@@ -84,12 +84,12 @@ Good looks like `"ok": true` near the top, a random check phrase under `passphra
 **3. Run the self-check on what you just installed.**
 
 ```bash
-python3 houserules/setup.py --check --target ~/orangehouse-demo
+python3 houserules/setup.py --check --target ~/model82-demo
 ```
 
 Good looks like `"ok": true` again, followed by two warnings. Both are expected on a fresh install: the off-site backup is not confirmed yet, and no protected folder is registered yet.
 
-To undo it, delete the `orangehouse-demo` folder. What the installer put in the folder you chose is yours to delete too.
+To undo it, delete the `model82-demo` folder. What the installer put in the folder you chose is yours to delete too.
 
 These commands were run on a Mac with Python 3.9 and 3.14 on 2026-12-01. Tests for Windows, macOS and Linux run automatically on GitHub machines; nobody has yet tried it by hand on a personal Windows PC. On Windows, use `py -3` instead of `python3`.
 
@@ -111,7 +111,7 @@ Good looks like a short list that includes `"external_calls": 0`.
 (cd tools/kickoff && python3 -B kickoff.py demo --space examples --prompt-version 3)
 ```
 
-Good looks like seven numbered parts, the first one showing the check phrase `ORANGE-LANTERN-42`.
+Good looks like seven numbered parts, the first one showing the check phrase `MODEL82-CHECK-42`.
 
 **Batch 5, the one outlet.** Everything meant for the owner goes through one gate with four levels. It ships with a screen channel and a file channel only.
 
@@ -240,7 +240,7 @@ Each block has a scene and a tag.
 
 ## How it runs
 
-<p align="center"><img src="docs/assets/architecture.svg" alt="How OrangeHouse runs" width="900"></p>
+<p align="center"><img src="docs/assets/architecture.svg" alt="How Model 82 runs" width="900"></p>
 
 Her day:
 
@@ -273,4 +273,4 @@ Built on Lauren Tan's (poteto) idea that an agent's work only counts once it can
 
 ## License
 
-MIT © OrangeHouse contributors
+MIT © Model 82 contributors

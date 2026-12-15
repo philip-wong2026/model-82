@@ -17,8 +17,8 @@ python3 tools/installer/install.py --language zh-CN
 ## 不回答问题，直接装
 
 ```bash
-printf '{"target": "~/orangehouse-demo-install", "name": "小明", "ai": ["Claude", "Codex"]}' > ~/orangehouse-answers.json
-python3 tools/installer/install.py --language zh-CN --answers ~/orangehouse-answers.json --yes
+printf '{"target": "~/model82-demo-install", "name": "小明", "ai": ["Claude", "Codex"]}' > ~/model-82-answers.json
+python3 tools/installer/install.py --language zh-CN --answers ~/model-82-answers.json --yes
 ```
 
 跑好的样子：每一样一行，带 `ok`，最后给出 `INSTALL-REPORT.md` 的位置。退出码 1 表示有一样没过自带测试，报告里写明是哪一样。
@@ -26,7 +26,7 @@ python3 tools/installer/install.py --language zh-CN --answers ~/orangehouse-answ
 ## 它做什么、不做什么
 
 - 家规用它自己的安装程序装进你的文件夹，装完跑一次自检。
-- 其余部分拷到 `<你的文件夹>/orangehouse/<名字>/`。
+- 其余部分拷到 `<你的文件夹>/model-82/<名字>/`。
 - 已经存在的跳过，不覆盖、不删除任何东西。
 - 不建定时任务、不接聊天软件、不往外发任何东西，也不调用任何模型。这些步骤看各部分自己的说明。
 

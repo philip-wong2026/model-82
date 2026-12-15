@@ -20,12 +20,12 @@ python3 -B kickoff.py demo --space examples --prompt-version 3
 Prompt Version: 3 (matches --prompt-version 3)
 
 [1/7] Verification Code
-  ORANGE-LANTERN-42
+  MODEL82-CHECK-42
 
 [2/7] Iron Rules
 # Iron Rules
 
-Check-Code: ORANGE-LANTERN-42
+Check-Code: MODEL82-CHECK-42
 Prompt-Version: 3
 
 1. Read the live workspace files before starting work; never rely on memory from an earlier chat.
@@ -76,7 +76,7 @@ python3 -B -m unittest discover -s tests -v
 
 ## 给 AI 项目说明用的一句话
 
-先照 `examples/` 的样子在你的空间里建好 `rules/`、`projects/` 和 `tasks.json`；家规安装程序和安装向导不会替你生成这几样。`<kickoff.py 所在位置>` 在仓库里是 `tools/kickoff/kickoff.py`，用安装向导装的在 `<你的文件夹>/orangehouse/kickoff/kickoff.py`。然后把下面这句话放进你的 AI 项目说明（系统提示词、自定义说明或 `CLAUDE.md`）：
+先照 `examples/` 的样子在你的空间里建好 `rules/`、`projects/` 和 `tasks.json`；家规安装程序和安装向导不会替你生成这几样。`<kickoff.py 所在位置>` 在仓库里是 `tools/kickoff/kickoff.py`，用安装向导装的在 `<你的文件夹>/model-82/kickoff/kickoff.py`。然后把下面这句话放进你的 AI 项目说明（系统提示词、自定义说明或 `CLAUDE.md`）：
 
 ```text
 每次新会话开工前，先运行 `python3 <kickoff.py 所在位置> <项目名> --space ~/your-space --prompt-version 3`，把输出里的校验暗号原样回复给我；如果程序退出码非零，立刻停下，不要凭记忆干活。

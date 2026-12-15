@@ -1,6 +1,6 @@
 # HouseRules
 
-> HouseRules is the house-rules part of [OrangeHouse](../README.md), a private AI system for your home. It lives in the `houserules/` folder of the OrangeHouse repository and works on its own.
+> HouseRules is the house-rules part of [Model 82](../README.md), a private AI system for your home. It lives in the `houserules/` folder of the Model 82 repository and works on its own.
 
 **Your AI says "done." It isn't. HouseRules gives your AI team house rules, plus small machines that make sure the rules are actually followed.**
 
@@ -30,7 +30,7 @@ Python 3.9 or newer must be on the computer (the installer and the tools are pla
 ## Install (by talking to your AI)
 Open your AI client and say:
 
-> Read the `houserules/` folder of the OrangeHouse repository (here is its link: <paste the link>) and install it for me by following its INSTALL.md.
+> Read the `houserules/` folder of the Model 82 repository (here is its link: <paste the link>) and install it for me by following its INSTALL.md.
 
 The AI will state the safety notice and ask for your consent, ask a few questions (what to call you, Mac or Windows, always-on computer or not, which AI, where you talk to it, which areas of life/work to manage), call `setup.py`, help you set up the off-site backup, and finally ask you to open a new session and check the passphrase. See [INSTALL.md](INSTALL.md).
 

@@ -1,4 +1,4 @@
-# OrangeHouse 本地协作工具
+# Model 82 本地协作工具
 
 AI 聊久了会忘规则，程序不会：这五件本地 Python 小工具把复核方选择、执行规划、文件范围核对、证据指纹和发布前隐私扫描写成确定代码，不靠口头提醒。
 
@@ -10,7 +10,7 @@ AI 聊久了会忘规则，程序不会：这五件本地 Python 小工具把复
 cd tools/local-core
 python3 -B demo.py
 python3 -B -m unittest discover -s tests -v
-python3 -B -m orangehouse --help
+python3 -B -m model-82 --help
 ```
 
 运行 `python3 -B demo.py` 应看到以下输出：
@@ -40,7 +40,7 @@ python3 -B -m orangehouse --help
 ### 1. 选复核方
 
 ```sh
-python3 -B -m orangehouse review --config examples/review-config.json --state examples/review-state.json --worker alpha --level 3 --now 2030-01-01T12:01:00+08:00
+python3 -B -m model-82 review --config examples/review-config.json --state examples/review-state.json --worker alpha --level 3 --now 2030-01-01T12:01:00+08:00
 ```
 
 结果应为 `status: ready`、`provider: beta`。`alpha`、`beta`、`gamma` 是虚构模型家族，`your-...-model` 是占位标识；接入 `~/your-space` 这类自己的工作区时换成实际家族和模型名即可，工具本身只做选择，不发出模型请求。
@@ -54,7 +54,7 @@ python3 -B -m orangehouse review --config examples/review-config.json --state ex
 ### 2. 规划执行线
 
 ```sh
-python3 -B -m orangehouse route --config examples/route-config.json --request examples/request.json --now 2030-01-01T12:01:00+08:00
+python3 -B -m model-82 route --config examples/route-config.json --request examples/request.json --now 2030-01-01T12:01:00+08:00
 ```
 
 应选 `builder`，并输出 `executes: false`、`grants_permission: false`。配置决定代码、写作和决策分别交给谁，同时检查敏感标签、启停开关和过期时间。工具只接受结构化 JSON 输入，不从正文猜授权。接入方必须如实填写 `sensitive`，工具本身不识别业务内容里的所有隐私。
@@ -62,8 +62,8 @@ python3 -B -m orangehouse route --config examples/route-config.json --request ex
 ### 3. 核对可读、可写文件范围
 
 ```sh
-python3 -B -m orangehouse scope --root examples/artifacts --policy examples/scope.json --action read result.json
-python3 -B -m orangehouse scope --root examples/artifacts --policy examples/scope.json --action write drafts/private/sample.md
+python3 -B -m model-82 scope --root examples/artifacts --policy examples/scope.json --action read result.json
+python3 -B -m model-82 scope --root examples/artifacts --policy examples/scope.json --action write drafts/private/sample.md
 ```
 
 第一条允许并退出 `0`，第二条拒绝并退出 `1`。策略只接受相对路径以及明确的文件或目录规则；保护目录优先于允许规则。绝对路径、上级目录跳转、通配符和符号链接一律拒绝。检查过程不会创建、修改或删除文件。
@@ -73,26 +73,26 @@ python3 -B -m orangehouse scope --root examples/artifacts --policy examples/scop
 ### 4. 固定交付物版本
 
 ```sh
-python3 -B -m orangehouse evidence make --root examples/artifacts --output manifest.json result.json notes.md
-python3 -B -m orangehouse evidence verify --root examples/artifacts --manifest manifest.json
+python3 -B -m model-82 evidence make --root examples/artifacts --output manifest.json result.json notes.md
+python3 -B -m model-82 evidence verify --root examples/artifacts --manifest manifest.json
 ```
 
 首次创建应成功，验证输出 `ok: true`。若输出文件已存在，再次创建会退出 `2` 以保护旧证据，换新文件名即可。清单只记录相对路径、字节长度、SHA-256 和生成时间，不含文件正文。改动清单里的任一文件后，验证退出 `1` 并标出变更项。
 
-验证只核对清单点名的文件，不证明目录里没有新增文件。清单本身需要可信保存；哈希值只证明字节一致，不证明作者身份或内容正确。JSON 结果的字段断言可调用 `orangehouse.evidence.check_result(root, name, field, expected)`。
+验证只核对清单点名的文件，不证明目录里没有新增文件。清单本身需要可信保存；哈希值只证明字节一致，不证明作者身份或内容正确。JSON 结果的字段断言可调用 `model-82.evidence.check_result(root, name, field, expected)`。
 
 ### 5. 发布前检查文件和全历史
 
 仅查目录内容：
 
 ```sh
-python3 -B -m orangehouse audit --root orangehouse
+python3 -B -m model-82 audit --root model-82
 ```
 
 查完整本地仓库历史（把 `LOCAL_MIRROR` 换成完整镜像目录，把 `PRIVATE_TERMS_FILE` 换成保存在发布目录外的私有词表）：
 
 ```sh
-python3 -B -m orangehouse audit --git-dir LOCAL_MIRROR --terms PRIVATE_TERMS_FILE --require-terms
+python3 -B -m model-82 audit --git-dir LOCAL_MIRROR --terms PRIVATE_TERMS_FILE --require-terms
 ```
 
 私有词表每行写一个姓名、昵称、账号、主机名、内部域名或项目代号，以 `#` 开头为注释。不要把词表交给外部模型或放进发布目录。扫描输出只给文件、提交、行号和类型，不打印命中的原文。
@@ -107,11 +107,11 @@ python3 -B -m orangehouse audit --git-dir LOCAL_MIRROR --terms PRIVATE_TERMS_FIL
 - `1`：存在候选命中、文件变化、范围拒绝，或执行与复核需要等待或人工处理；查看输出里的 `type`、`reason`、`status`。
 - `2`：输入格式、文件路径、Git 历史完整性或未检查项有问题；未检查项不能算通过。
 
-如果提示找不到 `orangehouse`，回到 `tools/local-core/` 根目录运行。生产环境的时间戳必须带时区偏移，示例里的固定时间只用于复现演示。不要把真实私密文件放进 `examples/`。
+如果提示找不到 `model-82`，回到 `tools/local-core/` 根目录运行。生产环境的时间戳必须带时区偏移，示例里的固定时间只用于复现演示。不要把真实私密文件放进 `examples/`。
 
 ## 接到现有工作区
 
-保留 `tools/local-core/orangehouse/` 目录和 `LICENSE`，放进自己的项目目录（例如 `~/your-space/tools/local-core/`），用 Python 直接导入模块函数，或通过命令行调用并解析 JSON 输出。由现有执行器提供可信干活方、额度、忙闲状态和明确文件范围，由业务程序决定后续动作。建议先在隔离目录验证后再接入现有流程。
+保留 `tools/local-core/model-82/` 目录和 `LICENSE`，放进自己的项目目录（例如 `~/your-space/tools/local-core/`），用 Python 直接导入模块函数，或通过命令行调用并解析 JSON 输出。由现有执行器提供可信干活方、额度、忙闲状态和明确文件范围，由业务程序决定后续动作。建议先在隔离目录验证后再接入现有流程。
 
 已在 macOS 上使用 Python 3.9+ 标准库验证（实测环境 Python 3.14）；Windows 与 Linux 未做实机验证。
 

@@ -30,7 +30,7 @@ class KickoffUnitTests(unittest.TestCase):
             space_root=TOOL_DIR / "examples",
             prompt_version="3",
         )
-        self.assertEqual(report.passcode, "ORANGE-LANTERN-42")
+        self.assertEqual(report.passcode, "MODEL82-CHECK-42")
         self.assertEqual(report.rules_prompt_version, "3")
         self.assertEqual(report.warnings, [])
         self.assertIn("Read the live workspace files", report.iron_rules)
@@ -222,7 +222,7 @@ class KickoffCLITests(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         payload = json.loads(proc.stdout)
-        self.assertEqual(payload["passcode"], "ORANGE-LANTERN-42")
+        self.assertEqual(payload["passcode"], "MODEL82-CHECK-42")
         self.assertEqual(payload["warnings"], [])
         self.assertEqual(len(payload["open_tasks"]), 3)
         self.assertEqual(len(payload["next_files"]), 3)
@@ -256,7 +256,7 @@ class KickoffCLITests(unittest.TestCase):
             text=True,
         )
         self.assertEqual(demo_proc.returncode, 0, demo_proc.stderr)
-        self.assertIn("ORANGE-LANTERN-42", demo_proc.stdout)
+        self.assertIn("MODEL82-CHECK-42", demo_proc.stdout)
         self.assertIn("[WARNING]", demo_proc.stdout)
         self.assertIn("KICKOFF STOPPED", demo_proc.stdout)
         self.assertIn("All 3 demo scenarios behaved as expected.", demo_proc.stdout)

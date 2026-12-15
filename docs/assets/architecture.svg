@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg viewBox="0 0 1040 536" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="oh-title oh-desc" id="architecture-root">
-<title id="oh-title">How OrangeHouse runs</title>
+<title id="oh-title">How Model 82 runs</title>
 <desc id="oh-desc">You and your family message two assistants; they hand work to the task queue, a background team does it and a second AI checks it, results come back through one outlet; everything lives in the home folder.</desc>
 <defs>
       <style>#architecture-root { --color-paper:#f5f5f5;--color-ink:#2d3142;--color-muted:#4f5d75;--color-accent:#bf4520;--font-sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;--font-serif:"Songti SC","Noto Serif SC",Georgia,serif;--font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace }

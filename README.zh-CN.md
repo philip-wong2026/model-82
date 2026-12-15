@@ -1,6 +1,6 @@
 <p align="right"><a href="README.md">English</a> · <b>简体中文</b></p>
 
-# OrangeHouse｜橙子之家
+# Model 82
 
 **一套放在你自己家里的私人 AI 系统。AI 会忘，程序不会。**
 
@@ -17,7 +17,7 @@
 用能在你电脑上运行命令的助手（比如 Claude Code、Codex），在 Mac 或 Windows 上都行。把本仓库的网页地址和下面这段话一起发给它：
 
 ```
-请在这台电脑上部署这个仓库里的橙子之家。先把 docs/AGENT-INSTALL.md 整份读完，再照着做。装之前先问我问题、给我看计划，我同意了才动手。不要覆盖或删除我的任何文件。
+请在这台电脑上部署这个仓库里的Model 82。先把 docs/AGENT-INSTALL.md 整份读完，再照着做。装之前先问我问题、给我看计划，我同意了才动手。不要覆盖或删除我的任何文件。
 ```
 
 项目网站上有现成可复制的版本，链接在本仓库右上角的简介里。
@@ -76,7 +76,7 @@ result: pass
 **2. 把家规装进一个新的演示文件夹。** 只会动这个文件夹，不会往外发任何东西。
 
 ```bash
-python3 houserules/setup.py --target ~/orangehouse-demo --name 小明 --os mac --language zh-CN --always-on no --ai Claude --chat-channel none --modules work,personal --yes
+python3 houserules/setup.py --target ~/model82-demo --name 小明 --os mac --language zh-CN --always-on no --ai Claude --chat-channel none --modules work,personal --yes
 ```
 
 跑好的样子：开头是 `"ok": true`，`passphrase` 后面是一句随机的校验暗号，下面列出它新建的 30 个文件。
@@ -84,12 +84,12 @@ python3 houserules/setup.py --target ~/orangehouse-demo --name 小明 --os mac -
 **3. 给刚装好的东西做一次自检。**
 
 ```bash
-python3 houserules/setup.py --check --target ~/orangehouse-demo
+python3 houserules/setup.py --check --target ~/model82-demo
 ```
 
 跑好的样子：又是 `"ok": true`，后面跟两条提醒。刚装好时这两条是正常的：异地备份还没确认，受保护文件夹还没登记。
 
-想撤销，把 `orangehouse-demo` 这个文件夹删掉就行。安装向导装的东西在你选的文件夹里，同样由你自己删。
+想撤销，把 `model82-demo` 这个文件夹删掉就行。安装向导装的东西在你选的文件夹里，同样由你自己删。
 
 这些命令在苹果电脑上用 Python 3.9 和 3.14 跑过（2026-12-01）。Windows、macOS、Linux 上的自带测试由 GitHub 的机器自动跑；还没有人在自己的 Windows 电脑上手工试过。在 Windows 上，把 `python3` 换成 `py -3`。
 
@@ -111,7 +111,7 @@ python3 houserules/setup.py --check --target ~/orangehouse-demo
 (cd tools/kickoff && python3 -B kickoff.py demo --space examples --prompt-version 3)
 ```
 
-跑好的样子：分七个小节，第一节是校验暗号 `ORANGE-LANTERN-42`。
+跑好的样子：分七个小节，第一节是校验暗号 `MODEL82-CHECK-42`。
 
 **第 5 批：统一出口。** 要告诉主人的话只走一个口，分四档。只带打印到屏幕和写到文件两个通道。
 
@@ -240,7 +240,7 @@ python3 houserules/setup.py --check --target ~/orangehouse-demo
 
 ## 怎么运转
 
-<p align="center"><img src="docs/assets/architecture.zh-CN.svg" alt="橙子之家怎么运转" width="900"></p>
+<p align="center"><img src="docs/assets/architecture.zh-CN.svg" alt="Model 82怎么运转" width="900"></p>
 
 她的一天：
 
@@ -273,4 +273,4 @@ python3 houserules/setup.py --check --target ~/orangehouse-demo
 
 ## 许可
 
-MIT © OrangeHouse contributors
+MIT © Model 82 contributors

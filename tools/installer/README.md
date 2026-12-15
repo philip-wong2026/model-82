@@ -17,8 +17,8 @@ It asks a few questions, shows the plan, lets you leave parts out and asks once 
 ## Without questions
 
 ```bash
-printf '{"target": "~/orangehouse-demo-install", "name": "Alex", "ai": ["Claude", "Codex"]}' > ~/orangehouse-answers.json
-python3 tools/installer/install.py --answers ~/orangehouse-answers.json --yes
+printf '{"target": "~/model82-demo-install", "name": "Alex", "ai": ["Claude", "Codex"]}' > ~/model-82-answers.json
+python3 tools/installer/install.py --answers ~/model-82-answers.json --yes
 ```
 
 Good looks like one line per part ending in `ok`, then the path of `INSTALL-REPORT.md`. Exit code 1 means a part failed its tests and the report says which one.
@@ -26,7 +26,7 @@ Good looks like one line per part ending in `ok`, then the path of `INSTALL-REPO
 ## What it does and does not do
 
 - House rules are installed into your folder with their own setup program, followed by its self-check.
-- Other parts are copied to `<your folder>/orangehouse/<part>/`.
+- Other parts are copied to `<your folder>/model-82/<part>/`.
 - An existing file or part is skipped. Nothing is overwritten or deleted.
 - Nothing is scheduled, connected to a chat service or sent anywhere. No AI model is called. Follow each part's README for those steps.
 

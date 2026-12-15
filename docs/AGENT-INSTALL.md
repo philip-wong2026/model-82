@@ -1,6 +1,6 @@
-# Instructions for an AI assistant: install OrangeHouse on this computer
+# Instructions for an AI assistant: install Model 82 on this computer
 
-You are helping the person in front of you install OrangeHouse on their own Mac (for example a Mac mini) or Windows PC. Talk to them in their language, in plain words.
+You are helping the person in front of you install Model 82 on their own Mac (for example a Mac mini) or Windows PC. Talk to them in their language, in plain words.
 
 ## Rules that apply to every step
 
@@ -26,14 +26,14 @@ Tell the person you are about to download the code into a new folder, and wait f
 Use the repository address the person gave you. Clone it into a new folder in their home folder:
 
 ```
-git clone <repository address> orangehouse-src
+git clone <repository address> model-82-src
 ```
 
-If `orangehouse-src` already exists, use a new name.
+If `model-82-src` already exists, use a new name.
 
 ## Step 3. Ask these questions
 
-1. Which folder should OrangeHouse be installed into? Suggest `~/orangehouse`.
+1. Which folder should Model 82 be installed into? Suggest `~/model-82`.
 2. What should the assistant call you?
 3. Which AI subscriptions or model APIs do you have?
 4. Is this computer, or another one, on all the time?
@@ -44,11 +44,11 @@ If `orangehouse-src` already exists, use a new name.
 
 ## Step 4. Write the answers and show the plan
 
-Create a new file `orangehouse-answers.json` in the new source folder. Use `true` or `false` for yes or no, and forward slashes in Windows paths:
+Create a new file `model-82-answers.json` in the new source folder. Use `true` or `false` for yes or no, and forward slashes in Windows paths:
 
 ```json
 {
-  "target": "~/orangehouse",
+  "target": "~/model-82",
   "name": "Alex",
   "ai": ["Claude", "Codex"],
   "always_on": true,
@@ -61,8 +61,8 @@ Create a new file `orangehouse-answers.json` in the new source folder. Use `true
 
 Show the plan without writing anything. Add `--language zh-CN` for Chinese.
 
-- macOS: `python3 tools/installer/install.py --answers orangehouse-answers.json --dry-run`
-- Windows: `py -3 tools/installer/install.py --answers orangehouse-answers.json --dry-run`
+- macOS: `python3 tools/installer/install.py --answers model-82-answers.json --dry-run`
+- Windows: `py -3 tools/installer/install.py --answers model-82-answers.json --dry-run`
 
 Explain each part in one line. If the person wants to leave some out, add `"parts": [...]` with the names they keep, and show the plan again. Wait for a clear yes.
 
@@ -70,12 +70,12 @@ Explain each part in one line. If the person wants to leave some out, add `"part
 
 Run it inside the source folder. Add `--language zh-CN` for Chinese.
 
-- macOS: `python3 tools/installer/install.py --answers orangehouse-answers.json --yes`
-- Windows: `py -3 tools/installer/install.py --answers orangehouse-answers.json --yes`
+- macOS: `python3 tools/installer/install.py --answers model-82-answers.json --yes`
+- Windows: `py -3 tools/installer/install.py --answers model-82-answers.json --yes`
 
 ## Step 6. Check and report
 
-Exit code 0 means every part passed its own tests. Read `orangehouse/INSTALL-REPORT.md` inside the target folder. Then tell the person:
+Exit code 0 means every part passed its own tests. Read `model-82/INSTALL-REPORT.md` inside the target folder. Then tell the person:
 
 - what was installed and where;
 - anything marked FAILED, with the reason;

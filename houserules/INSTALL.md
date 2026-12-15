@@ -3,7 +3,7 @@
 You are an AI assistant. The user asked you to install HouseRules on their computer. Follow these steps in order. Talk to the user in plain language, one question at a time, and do not skip the consent step. (Chinese version: [INSTALL.zh-CN.md](INSTALL.zh-CN.md); use it if the user speaks Chinese.)
 
 ## Step 0 - Get the files
-Download or clone the OrangeHouse repository (the user gives you its link) to a temporary folder you can read (for example the user's Downloads folder), then work inside its `houserules/` folder. You need `setup.py`, `tools/` and `templates/` side by side there. Check that Python 3.9+ is available (`python3 --version`, on Windows `python --version`). If it is missing, tell the user how to install it and stop; do not install software that needs administrator rights yourself.
+Download or clone the Model 82 repository (the user gives you its link) to a temporary folder you can read (for example the user's Downloads folder), then work inside its `houserules/` folder. You need `setup.py`, `tools/` and `templates/` side by side there. Check that Python 3.9+ is available (`python3 --version`, on Windows `python --version`). If it is missing, tell the user how to install it and stop; do not install software that needs administrator rights yourself.
 
 ## Step 1 - Safety notice and consent
 Say this to the user in your own words and wait for a clear "yes":

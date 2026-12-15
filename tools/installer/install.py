@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OrangeHouse conversational installer. Standard library only, Python 3.9+.
+"""Model 82 conversational installer. Standard library only, Python 3.9+.
 
 Asks what you have, suggests which parts to install, copies them into your folder
 and runs each part's own tests. It never overwrites or deletes anything, sends
@@ -37,7 +37,7 @@ PARTS = {
 
 TEXT = {
     "en": {
-        "intro": "OrangeHouse installer. Press Enter to accept the value in [brackets].",
+        "intro": "Model 82 installer. Press Enter to accept the value in [brackets].",
         "target": "Folder to install into",
         "name": "What should the assistant call you",
         "ai": "AI subscriptions or model APIs you have (comma separated)",
@@ -54,7 +54,7 @@ TEXT = {
         "failed": "Some parts need attention. Read the report:",
     },
     "zh-CN": {
-        "intro": "橙子之家安装向导。直接回车就用 [方括号] 里的值。",
+        "intro": "Model 82安装向导。直接回车就用 [方括号] 里的值。",
         "target": "装到哪个文件夹",
         "name": "助理怎么称呼你",
         "ai": "你有哪些 AI 订阅或模型接口（逗号隔开）",
@@ -181,7 +181,7 @@ def install(repo: Path, answers: dict, chosen: list[str], language: str, test: b
     if target == repo.resolve() or repo.resolve() in target.parents:
         raise ValueError("target must be outside the repository folder")
     target.mkdir(parents=True, exist_ok=True)
-    base = target / "orangehouse"
+    base = target / "model-82"
     base.mkdir(exist_ok=True)
     rows = []
     # House rules go first so that an empty target receives its templates.
@@ -198,16 +198,16 @@ def install(repo: Path, answers: dict, chosen: list[str], language: str, test: b
     while report.exists():
         number += 1
         report = base / f"INSTALL-REPORT-{number}.md"
-    lines = ["# OrangeHouse install report", "", "| Part | Status | Check | Note |", "|---|---|---|---|"]
+    lines = ["# Model 82 install report", "", "| Part | Status | Check | Note |", "|---|---|---|---|"]
     for r in rows:
         lines.append(f"| {r['part']} | {r['status']} | {'ok' if r['ok'] else 'FAILED'} | {r['note'].replace('|', '/').replace(chr(10), ' ')} |")
-    lines += ["", "Each part has its own README in `orangehouse/<part>/`. Nothing was scheduled, connected or sent.", ""]
+    lines += ["", "Each part has its own README in `model-82/<part>/`. Nothing was scheduled, connected or sent.", ""]
     report.write_text("\n".join(lines), encoding="utf-8")
     return all(r["ok"] for r in rows), report, rows
 
 
 def main(argv=None, read=input, say=print, repo: Path = REPO) -> int:
-    parser = argparse.ArgumentParser(description="OrangeHouse conversational installer")
+    parser = argparse.ArgumentParser(description="Model 82 conversational installer")
     parser.add_argument("--language", choices=["en", "zh-CN"], default="en")
     parser.add_argument("--answers", help="JSON file with the answers, to run without questions")
     parser.add_argument("--yes", action="store_true", help="with --answers: install without asking to confirm")
