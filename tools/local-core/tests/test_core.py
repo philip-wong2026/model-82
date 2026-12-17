@@ -5,7 +5,7 @@ import subprocess
 import sys
 import unittest
 import uuid
-from model-82 import evidence, paths, release_audit, review, routing
+from model_82 import evidence, paths, release_audit, review, routing
 BASE = Path(__file__).resolve().parents[1]
 NOW = '2030-01-01T12:01:00+08:00'
 
@@ -169,7 +169,7 @@ class AuditTests(Sandbox):
 
 class CLITests(Sandbox):
     def cli(self,*args):
-        return subprocess.run([sys.executable,'-B','-m','model-82',*args],cwd=BASE,capture_output=True,text=True)
+        return subprocess.run([sys.executable,'-B','-m','model_82',*args],cwd=BASE,capture_output=True,text=True)
     def test_review_example(self):
         r=self.cli('review','--config','examples/review-config.json','--state','examples/review-state.json',
                    '--worker','alpha','--now',NOW)

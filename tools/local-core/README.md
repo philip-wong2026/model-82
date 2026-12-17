@@ -10,7 +10,7 @@ Run from `tools/local-core/` inside the repository with **Python 3.9+** and stan
 cd tools/local-core
 python3 -B demo.py
 python3 -B -m unittest discover -s tests -v
-python3 -B -m model-82 --help
+python3 -B -m model_82 --help
 ```
 
 Expected output from `python3 -B demo.py`:
@@ -35,11 +35,11 @@ A final line prints `Saved local demonstration to _demo/<run-id>`. Each demo run
 
 | Module | Purpose | Boundary |
 | --- | --- | --- |
-| `model-82.review` | Choose a different provider family; check quota freshness, expiry, and busy fallback | Does not authenticate the worker, read live quota, call models, or judge review quality |
-| `model-82.routing` | Plan a worker from explicit request kinds and configurable policy | Does not execute commands or grant business permission |
-| `model-82.paths` | Check relative file scopes and protected paths; reject traversal and symlinks | Application check only, not an OS sandbox or defense against concurrent filesystem races |
-| `model-82.evidence` | Snapshot SHA-256 and byte length for named files; assert a JSON field | Proves byte equality only; does not prove authorship or correctness; protect the manifest separately |
-| `model-82.release_audit` | Scan a directory or every reachable Git file version and metadata | Candidate detector only; supply a private terms file and inspect all findings |
+| `model_82.review` | Choose a different provider family; check quota freshness, expiry, and busy fallback | Does not authenticate the worker, read live quota, call models, or judge review quality |
+| `model_82.routing` | Plan a worker from explicit request kinds and configurable policy | Does not execute commands or grant business permission |
+| `model_82.paths` | Check relative file scopes and protected paths; reject traversal and symlinks | Application check only, not an OS sandbox or defense against concurrent filesystem races |
+| `model_82.evidence` | Snapshot SHA-256 and byte length for named files; assert a JSON field | Proves byte equality only; does not prove authorship or correctness; protect the manifest separately |
+| `model_82.release_audit` | Scan a directory or every reachable Git file version and metadata | Candidate detector only; supply a private terms file and inspect all findings |
 
 ## Key rules and limits
 
@@ -48,7 +48,7 @@ Reviewer providers in `examples/` (`alpha`, `beta`, `gamma`) are fictional famil
 Directory auditing (`audit --root DIR`) skips Git history. For full local history, run:
 
 ```sh
-python3 -B -m model-82 audit --git-dir LOCAL_MIRROR --terms PRIVATE_TERMS_FILE --require-terms
+python3 -B -m model_82 audit --git-dir LOCAL_MIRROR --terms PRIVATE_TERMS_FILE --require-terms
 ```
 
 Keep the private terms file outside any published folder. Audit output reports file paths, commits, line numbers, and categories, omitting matched text. Noreply addresses and commit identities remain reported findings. Shallow clones, replace refs, grafts, binary files, Git LFS pointers, submodules, symlinks, and non-commit tag targets cannot pass silently. Deleted remote history, caches, forks, and content outside the local repository remain out of scope.
@@ -59,7 +59,7 @@ Keep the private terms file outside any published folder. Audit output reports f
 - `1`: findings reported, file changed, scope denied, or review/routing needs `wait` or `controller`.
 - `2`: invalid input, missing file, incomplete Git history, or unchecked items.
 
-If Python reports that `model-82` cannot be found, run the command from `tools/local-core/`.
+If Python reports that `model_82` cannot be found, run the command from `tools/local-core/`.
 
 These tools make zero network calls, run no model adapters, start no background services, send no notifications, and execute no publishing commands. Verified locally on macOS with Python 3.9+ standard library (tested on Python 3.14); Windows and Linux were not tested on hardware.
 

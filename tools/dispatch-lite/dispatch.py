@@ -744,8 +744,8 @@ def load_config(config_path: Path) -> AppConfig:
         for root_raw in raw_roots:
             root_path = Path(root_raw).expanduser()
             if not root_path.is_absolute():
-                root_path = (config_dir / root_path).resolve()
-            sandbox_allowed.append(root_path)
+                root_path = config_dir / root_path
+            sandbox_allowed.append(root_path.resolve())
         raw_forbidden = raw_sandbox.get("forbidden_read", [])
         if not isinstance(raw_forbidden, list) or any(
             not isinstance(x, str) or not x.strip() for x in raw_forbidden
@@ -1183,8 +1183,8 @@ def _path_matches_forbidden(candidate: str, forbidden: Sequence[str]) -> Optiona
 def _resolve_config_relative(config: AppConfig, raw_path: str) -> Path:
     path = Path(raw_path).expanduser()
     if not path.is_absolute():
-        path = (config.config_dir / path).resolve()
-    return path
+        path = config.config_dir / path
+    return path.resolve()
 
 
 def run_precheck(
